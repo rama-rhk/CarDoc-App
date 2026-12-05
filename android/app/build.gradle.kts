@@ -8,7 +8,8 @@ plugins {
 android {
     namespace = "com.cardoc.cardoc"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    // NDK 27: required by app_links, shared_preferences_android, url_launcher_android
+    ndkVersion = "27.0.12077973"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
