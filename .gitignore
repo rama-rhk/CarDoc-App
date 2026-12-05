@@ -1,0 +1,39 @@
+# الأسرار والمفاتيح (لا تُرفع أبداً)
+.env
+.env.*
+*.env
+supabase/.env
+supabase/functions/.env
+.claude/settings.local.json
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+.vscode/
+
+# Android
+android/.gradle/
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Generated.xcconfig
+
+# Supabase
+supabase/.temp/
+supabase/.branches/
+
+# النظام
+.DS_Store
+Thumbs.db

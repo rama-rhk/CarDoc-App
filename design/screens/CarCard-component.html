@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بطاقة السيارة</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div dir="rtl" style="width: 342px; display: flex; flex-direction: column; gap: 4px; font-family: 'IBM Plex Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif">
+<div style="background: {{c.bg}}; border-radius: 24px; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 700; line-height: 1.2; color: {{c.ink}}">{{name}}</h2>
+<p style="margin: 0; font-size: 15px; font-weight: 500; color: {{c.sub}}">{{model}}</p>
+</div>
+<div style="display: flex; flex-direction: row; gap: 14px; font-size: 12.5px; font-weight: 500; color: {{c.ink}}">
+<span>{{year}}</span><span>·</span><span>{{bodyLabel}}</span><span>·</span><span>{{plate}}</span>
+</div>
+</div>
+<div style="background: {{c.bg2}}; border-radius: 24px; height: 160px; position: relative; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{img}}" alt="{{alt}}" style="width: 300px; height: auto; filter: drop-shadow(0 12px 8px rgba(3,25,91,0.22))"></sc-if>
+<sc-if value="{{noImg}}" hint-placeholder-val="{{ false }}"><svg width="290" height="116" viewBox="0 0 304 116" role="img" aria-label="{{alt}}">
+<ellipse cx="152" cy="104" rx="140" ry="6" fill="#000000" opacity="0.12"></ellipse>
+<path d="{{b.body}}" fill="{{c.body}}" stroke="{{c.stroke}}" stroke-width="1.5"></path>
+<path d="{{b.win}}" fill="{{c.win}}" opacity="0.9"></path>
+<g transform="{{b.w1}}"><circle r="21" fill="#151A26"></circle><circle r="13" fill="{{c.rim}}"></circle><g stroke="#151A26" stroke-width="2.6"><line x1="0" y1="-3" x2="0" y2="-11"></line><line x1="0" y1="3" x2="0" y2="11"></line><line x1="2.6" y1="-1.5" x2="9.5" y2="-5.5"></line><line x1="2.6" y1="1.5" x2="9.5" y2="5.5"></line><line x1="-2.6" y1="-1.5" x2="-9.5" y2="-5.5"></line><line x1="-2.6" y1="1.5" x2="-9.5" y2="5.5"></line></g><circle r="3" fill="#151A26"></circle></g>
+<g transform="{{b.w2}}"><circle r="21" fill="#151A26"></circle><circle r="13" fill="{{c.rim}}"></circle><g stroke="#151A26" stroke-width="2.6"><line x1="0" y1="-3" x2="0" y2="-11"></line><line x1="0" y1="3" x2="0" y2="11"></line><line x1="2.6" y1="-1.5" x2="9.5" y2="-5.5"></line><line x1="2.6" y1="1.5" x2="9.5" y2="5.5"></line><line x1="-2.6" y1="-1.5" x2="-9.5" y2="-5.5"></line><line x1="-2.6" y1="1.5" x2="-9.5" y2="5.5"></line></g><circle r="3" fill="#151A26"></circle></g>
+</svg></sc-if>
+<span style="position: absolute; left: 14px; bottom: 12px; background: #FFFFFF; color: #03195B; border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 600">{{odometer}}</span>
+</div>
+<a href="#" aria-label="التذكيرات: {{nextText}}" style="text-decoration: none; background: #FFFFFF; border: 1px solid {{c.bg2}}; border-radius: 20px; padding: 12px 16px; display: flex; flex-direction: row; align-items: center; gap: 12px">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: {{st.dot}}; flex: none"></span>
+<div style="display: flex; flex-direction: column; gap: 1px; flex-grow: 1">
+<span style="font-size: 11.5px; color: #4A5B85">التذكيرات</span>
+<span style="font-size: 14.5px; font-weight: 700; color: {{st.ink}}">{{nextText}}</span>
+</div>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}"><span style="background: #EAF5FE; color: #03195B; border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 600">{{moreText}}</span></sc-if>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5B85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"carColor":{"editor":"enum","options":["white","silver","black","red","blue","grey","beige","green"],"default":"white"},"bodyType":{"editor":"enum","options":["sedan_small","sedan_mid","suv_mid","suv_large","pickup","hatchback","van"],"default":"sedan_mid"},"carName":{"editor":"text","default":"تويوتا"},"model":{"editor":"text","default":"كامري"},"year":{"editor":"text","default":"2019"},"plate":{"editor":"text","default":"أ ب ج 1234"},"odometer":{"editor":"text","default":"142,000 كم"},"status":{"editor":"enum","options":["overdue","soon","ok"],"default":"soon"},"more":{"editor":"int","min":0,"max":3,"default":0},"img":{"editor":"text","default":""},"next":{"editor":"text","default":"الزيت · بعد 5 أيام"},"$preview":{"width":342,"height":380}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = {
+      white: { bg: '#EAF5FE', bg2: '#D6EAFB', body: '#FFFFFF', stroke: '#A9C8F5', ink: '#03195B', sub: '#4A5B85', rim: '#CBE9FD', win: '#2E3D66' },
+      silver: { bg: '#E8ECF1', bg2: '#D5DBE3', body: '#C3CBD6', stroke: '#8A95A5', ink: '#03195B', sub: '#4A5B85', rim: '#EAF5FE', win: '#2E3D66' },
+      black: { bg: '#2E3D66', bg2: '#24304F', body: '#11151F', stroke: '#05070C', ink: '#FFFFFF', sub: '#CBE9FD', rim: '#A9C8F5', win: '#4A5B85' },
+      red: { bg: '#F7DEDE', bg2: '#F0C9C9', body: '#C7303A', stroke: '#8E1F27', ink: '#4A1218', sub: '#7A3A3F', rim: '#F7DEDE', win: '#2E3D66' },
+      blue: { bg: '#CBE9FD', bg2: '#A9D4F7', body: '#1951FC', stroke: '#0B2CB1', ink: '#03195B', sub: '#2E3D66', rim: '#CBE9FD', win: '#03195B' },
+      grey: { bg: '#E1E4E8', bg2: '#CDD2D8', body: '#5F6876', stroke: '#3F4651', ink: '#1F2633', sub: '#4A5263', rim: '#E1E4E8', win: '#2E3D66' },
+      beige: { bg: '#F4ECDD', bg2: '#EADDC4', body: '#CDB07A', stroke: '#9C8152', ink: '#3D3020', sub: '#6B5A3E', rim: '#F4ECDD', win: '#2E3D66' },
+      green: { bg: '#DDEDE2', bg2: '#C8E0CF', body: '#2F7A50', stroke: '#1E5537', ink: '#14301F', sub: '#3D5E48', rim: '#DDEDE2', win: '#2E3D66' }
+    };
+    const B = {
+      sedan: { label: 'سيدان', body: 'M14 88 L14 70 Q16 62 30 60 L92 56 L120 34 Q126 30 136 30 L196 30 Q206 30 214 36 L240 56 L276 60 Q288 62 288 72 L288 88 Q288 92 284 92 L250 92 A22 22 0 0 0 206 92 L94 92 A22 22 0 0 0 50 92 L18 92 Q14 92 14 88 Z', win: 'M100 56 L124 36 Q128 34 134 34 L160 34 L160 56 Z M166 34 L196 34 Q204 34 210 40 L230 56 L166 56 Z', w1: 'translate(72 92)', w2: 'translate(228 92)' },
+      suv: { label: 'SUV', body: 'M14 86 L14 64 Q16 56 30 54 L70 50 L96 24 Q100 20 110 20 L250 20 Q262 20 268 30 L284 54 Q290 58 290 66 L290 86 Q290 92 284 92 L252 92 A22 22 0 0 0 208 92 L94 92 A22 22 0 0 0 50 92 L20 92 Q14 92 14 86 Z', win: 'M78 50 L100 26 Q103 24 110 24 L170 24 L170 50 Z M176 24 L248 24 Q258 24 262 32 L274 50 L176 50 Z', w1: 'translate(72 92)', w2: 'translate(230 92)' },
+      hatchback: { label: 'هاتشباك', body: 'M24 88 L24 68 Q26 60 40 58 L94 54 L122 32 Q128 28 138 28 L218 28 Q230 28 238 40 L266 62 Q274 66 274 76 L274 88 Q274 92 270 92 L246 92 A22 22 0 0 0 202 92 L104 92 A22 22 0 0 0 60 92 L28 92 Q24 92 24 88 Z', win: 'M102 54 L126 34 Q130 32 136 32 L166 32 L166 54 Z M172 32 L216 32 Q226 32 232 42 L248 56 L172 56 Z', w1: 'translate(82 92)', w2: 'translate(224 92)' },
+      pickup: { label: 'بيك أب', body: 'M14 86 L14 62 Q16 54 30 52 L72 48 L96 22 Q100 18 110 18 L170 18 Q178 18 180 26 L182 52 L286 52 Q290 52 290 56 L290 86 Q290 92 284 92 L254 92 A22 22 0 0 0 210 92 L94 92 A22 22 0 0 0 50 92 L20 92 Q14 92 14 86 Z', win: 'M80 48 L100 24 Q103 22 110 22 L170 22 Q174 22 175 28 L176 48 Z', w1: 'translate(72 92)', w2: 'translate(232 92)' },
+      coupe: { label: 'كوبيه', body: 'M14 88 L14 72 Q16 64 30 62 L100 58 L132 38 Q140 34 150 34 L192 34 Q204 34 214 42 L248 60 L278 64 Q288 66 288 74 L288 88 Q288 92 284 92 L250 92 A22 22 0 0 0 206 92 L94 92 A22 22 0 0 0 50 92 L18 92 Q14 92 14 88 Z', win: 'M110 58 L134 40 Q140 37 150 37 L196 37 Q204 37 210 42 L232 58 Z', w1: 'translate(72 92)', w2: 'translate(228 92)' },
+      van: { label: 'فان', body: 'M14 86 L14 56 Q16 48 26 44 L60 20 Q66 16 76 16 L276 16 Q288 16 288 28 L288 86 Q288 92 282 92 L254 92 A22 22 0 0 0 210 92 L94 92 A22 22 0 0 0 50 92 L20 92 Q14 92 14 86 Z', win: 'M36 46 L64 24 Q68 21 76 21 L110 21 L110 46 Z M116 21 L200 21 L200 46 L116 46 Z', w1: 'translate(72 92)', w2: 'translate(232 92)' }
+    };
+    const c = C[this.props.carColor] || C.white;
+    const A = { sedan_small: ['sedan', 'سيدان صغيرة'], sedan_mid: ['sedan', 'سيدان'], suv_mid: ['suv', 'SUV'], suv_large: ['suv', 'SUV كبيرة'], pickup: ['pickup', 'بيك أب'], hatchback: ['hatchback', 'هاتشباك'], van: ['van', 'فان'] };
+    const bt = this.props.bodyType || 'sedan_mid';
+    const b = A[bt] ? Object.assign({}, B[A[bt][0]], { label: A[bt][1] }) : (B[bt] || B.sedan);
+    return {
+      c, b,
+      bodyLabel: b.label,
+      name: this.props.carName ?? 'تويوتا',
+      model: this.props.model ?? 'كامري',
+      year: this.props.year ?? '2019',
+      plate: this.props.plate ?? 'أ ب ج 1234',
+      odometer: this.props.odometer ?? '142,000 كم',
+      st: ({ overdue: { dot: '#D92D20', ink: '#B42318' }, soon: { dot: '#F5A524', ink: '#93370D' }, ok: { dot: '#12B76A', ink: '#05603A' } })[this.props.status || 'soon'] || { dot: '#F5A524', ink: '#93370D' },
+      nextText: (this.props.status === 'ok') ? 'كلها بوقتها ✓' : (this.props.next ?? 'الزيت · بعد 5 أيام'),
+      hasMore: (this.props.more ?? 0) > 0,
+      moreText: '+' + (this.props.more ?? 0),
+      hasImg: !!this.props.img, noImg: !this.props.img, img: this.props.img || '',
+      alt: 'صورة سيارة ' + b.label
+    };
+  }
+}
+</script>
+</body>
+</html>
