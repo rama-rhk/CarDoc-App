@@ -10,7 +10,7 @@ abstract final class AppTheme {
   /// الحد الأدنى لارتفاع الأزرار (NFR-15).
   static const minButtonHeight = 48.0;
 
-  static const _radius = 14.0;
+  static const _radius = 12.0;
 
   static ThemeData light(Locale locale) {
     final isArabic = locale.languageCode == 'ar';
@@ -40,7 +40,7 @@ abstract final class AppTheme {
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(_radius),
     );
-    const buttonSize = Size(minButtonHeight, minButtonHeight);
+    const buttonSize = Size(minButtonHeight, 52);
     const buttonText = TextStyle(fontSize: 16, fontWeight: FontWeight.w600);
 
     return base.copyWith(
@@ -90,16 +90,16 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.skyLight,
+        fillColor: AppColors.white,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(_radius),
-          borderSide: const BorderSide(color: AppColors.sky),
+          borderSide: const BorderSide(color: AppColors.skyMuted),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(_radius),
-          borderSide: const BorderSide(color: AppColors.sky),
+          borderSide: const BorderSide(color: AppColors.skyMuted),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(_radius),

@@ -1,0 +1,37 @@
+{
+  "@@locale": "ar",
+  "appTagline": "مساعدك الذكي لسيارتك",
+  "@appTagline": { "description": "Tagline under the logo on splash and welcome" },
+  "loading": "جاري التحميل",
+
+  "nameLabel": "الاسم",
+  "nameHint": "الاسم الكامل",
+  "nameRequired": "الاسم مطلوب",
+  "emailLabel": "البريد الإلكتروني",
+  "emailHint": "name@example.com",
+  "emailInvalid": "صيغة البريد الإلكتروني غير صحيحة",
+  "sendCode": "إرسال رمز التحقق",
+  "codeWillArrive": "يصل رمز من 6 أرقام إلى البريد الإلكتروني",
+
+  "back": "رجوع",
+  "otpTitle": "رمز التحقق",
+  "otpSentTo": "أرسلنا رمزًا من 6 أرقام إلى",
+  "otpDigitLabel": "الرقم {index}",
+  "@otpDigitLabel": { "placeholders": { "index": { "type": "int" } } },
+  "spamNotice": "قد يصل الرمز إلى مجلد البريد المزعج (Spam). عند وجوده هناك، يُفضَّل تعليمه «ليس رسالة مزعجة».",
+  "confirm": "تأكيد",
+  "resendInLabel": "إعادة إرسال الرمز بعد",
+  "resendCode": "إعادة إرسال الرمز",
+  "codeResent": "تم إرسال رمز جديد",
+  "codeValidHour": "الرمز صالح لمدة ساعة",
+
+  "errorWrongCode": "الرمز غير صحيح أو انتهت صلاحيته. يمكن طلب رمز جديد.",
+  "errorTooManyRequests": "طلبات كثيرة خلال وقت قصير. الرجاء الانتظار قليلًا ثم المحاولة مرة أخرى.",
+  "errorNoInternet": "لا يوجد اتصال بالإنترنت. الرجاء التحقق من الاتصال ثم المحاولة مرة أخرى.",
+  "errorGeneric": "حدث خطأ غير متوقع. الرجاء المحاولة مرة أخرى.",
+
+  "homeGreeting": "مرحبًا {name}",
+  "@homeGreeting": { "placeholders": { "name": { "type": "String" } } },
+  "homePlaceholder": "الرئيسية قيد البناء",
+  "signOut": "تسجيل الخروج"
+}

@@ -1,0 +1,34 @@
+{
+  "@@locale": "en",
+  "appTagline": "Your smart car assistant",
+  "loading": "Loading",
+
+  "nameLabel": "Name",
+  "nameHint": "Full name",
+  "nameRequired": "Name is required",
+  "emailLabel": "Email",
+  "emailHint": "name@example.com",
+  "emailInvalid": "Email format is not valid",
+  "sendCode": "Send verification code",
+  "codeWillArrive": "A 6-digit code will arrive by email",
+
+  "back": "Back",
+  "otpTitle": "Verification code",
+  "otpSentTo": "A 6-digit code was sent to",
+  "otpDigitLabel": "Digit {index}",
+  "spamNotice": "The code may land in the spam folder. If it is there, marking it as \"Not spam\" helps.",
+  "confirm": "Confirm",
+  "resendInLabel": "Resend code in",
+  "resendCode": "Resend code",
+  "codeResent": "A new code was sent",
+  "codeValidHour": "The code is valid for one hour",
+
+  "errorWrongCode": "The code is incorrect or has expired. A new code can be requested.",
+  "errorTooManyRequests": "Too many requests in a short time. Please wait a little, then try again.",
+  "errorNoInternet": "No internet connection. Please check the connection, then try again.",
+  "errorGeneric": "Something went wrong. Please try again.",
+
+  "homeGreeting": "Hello {name}",
+  "homePlaceholder": "Home is under construction",
+  "signOut": "Sign out"
+}

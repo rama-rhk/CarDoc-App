@@ -24,4 +24,11 @@ abstract final class AppColors {
   static const soonText = Color(0xFF93370D);
   static const onTimeDot = Color(0xFF12B76A);
   static const onTimeText = Color(0xFF05603A);
+
+  // صندوق التنبيه الهادئ (تنبيه البريد المزعج في 01b-OTP.html)
+  static const noticeBg = Color(0xFFFFFAEB);
+  static const noticeBorder = Color(0xFFFEDF89);
+
+  // خلفية خانات رمز التحقق النشطة (01b-OTP.html)
+  static const inputActiveBg = Color(0xFFF5FAFF);
 }
