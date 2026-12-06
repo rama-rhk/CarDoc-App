@@ -9,6 +9,8 @@ import '../../features/auth/auth_repository.dart';
 import '../../features/auth/otp_screen.dart';
 import '../../features/auth/splash_screen.dart';
 import '../../features/auth/welcome_screen.dart';
+import '../../features/cars/add_car_screen.dart';
+import '../../features/cars/car_review_screen.dart';
 import '../../features/home/home_placeholder_screen.dart';
 
 abstract final class Routes {
@@ -16,6 +18,8 @@ abstract final class Routes {
   static const welcome = '/welcome';
   static const otp = '/otp';
   static const home = '/home';
+  static const addCar = '/cars/add';
+  static const carReview = '/cars/review';
 }
 
 final appRouterProvider = Provider<GoRouter>((ref) {
@@ -53,6 +57,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.home,
         builder: (context, state) => const HomePlaceholderScreen(),
+      ),
+      GoRoute(
+        path: Routes.addCar,
+        builder: (context, state) => const AddCarScreen(),
+      ),
+      GoRoute(
+        path: Routes.carReview,
+        builder: (context, state) => CarReviewScreen(
+          draft: state.extra is CarDraft
+              ? state.extra! as CarDraft
+              : const CarDraft(),
+        ),
       ),
     ],
   );

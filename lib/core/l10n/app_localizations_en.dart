@@ -96,4 +96,186 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOut => 'Sign out';
+
+  @override
+  String get addCarTitle => 'Add a car';
+
+  @override
+  String get addCarIntro =>
+      'With a photo of the Istimara, the assistant reads the car details and fills in the fields.';
+
+  @override
+  String get istimaraFrame => 'Istimara inside the frame';
+
+  @override
+  String get istimaraTip =>
+      'A clear, straight photo gives a more accurate reading';
+
+  @override
+  String get scanIstimara => 'Photograph the Istimara';
+
+  @override
+  String get orDivider => 'or';
+
+  @override
+  String get manualEntry => 'Enter details manually';
+
+  @override
+  String get privacyNote =>
+      'The Istimara photo and ID numbers are never stored. The photo is deleted right after reading.';
+
+  @override
+  String get scanComingSoon =>
+      'Reading the Istimara from a photo comes in the next update. Details can be entered manually for now.';
+
+  @override
+  String get reviewTitle => 'Car details';
+
+  @override
+  String get reviewIntro => 'Any field can be edited before saving.';
+
+  @override
+  String get makeLabel => 'Make';
+
+  @override
+  String get makeHint => 'e.g. Toyota';
+
+  @override
+  String get modelLabel => 'Model';
+
+  @override
+  String get modelHint => 'e.g. Camry';
+
+  @override
+  String get yearLabel => 'Year';
+
+  @override
+  String get plateLabel => 'Plate number';
+
+  @override
+  String get plateHint => 'e.g. ABC 1234';
+
+  @override
+  String get odometerLabel => 'Odometer (km)';
+
+  @override
+  String get odometerHint => 'e.g. 85000';
+
+  @override
+  String get ownerLabel => 'Owner name as on the Istimara';
+
+  @override
+  String get expiryLabel => 'Istimara expiry date';
+
+  @override
+  String get expiryHint => 'Pick a date';
+
+  @override
+  String get optionalTag => 'optional';
+
+  @override
+  String get colorLabel => 'Car colour';
+
+  @override
+  String get shapeLabel => 'Car shape';
+
+  @override
+  String get shapeWaiting =>
+      'The car shapes appear after entering the make and model and picking a colour.';
+
+  @override
+  String get shapePick => 'Pick the shape closest to the car';
+
+  @override
+  String get relationshipQuestion => 'What is the relationship to this car?';
+
+  @override
+  String get relOwner => 'Registered to me';
+
+  @override
+  String get relActualUser => 'I\'m the actual user';
+
+  @override
+  String get relFamily => 'Family car';
+
+  @override
+  String get relCompany => 'Company car';
+
+  @override
+  String get saveCar => 'Save car';
+
+  @override
+  String get fieldRequired => 'This field is required';
+
+  @override
+  String get colorRequired => 'Please pick a colour';
+
+  @override
+  String get shapeRequired => 'Please pick the car shape';
+
+  @override
+  String get relationshipRequired => 'Please pick the relationship to the car';
+
+  @override
+  String get lowConfidence => 'Please double-check this value';
+
+  @override
+  String get carSaved => 'Car saved';
+
+  @override
+  String get colorWhite => 'White';
+
+  @override
+  String get colorSilver => 'Silver';
+
+  @override
+  String get colorBlack => 'Black';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorGrey => 'Grey';
+
+  @override
+  String get colorBeige => 'Beige';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
+  String get bodySedanSmall => 'Small sedan';
+
+  @override
+  String get bodySedanMid => 'Mid-size sedan';
+
+  @override
+  String get bodySuvMid => 'Mid-size SUV';
+
+  @override
+  String get bodySuvLarge => 'Large SUV';
+
+  @override
+  String get bodyPickup => 'Pickup';
+
+  @override
+  String get bodyHatchback => 'Hatchback';
+
+  @override
+  String get bodyVan => 'Van';
+
+  @override
+  String get noCarTitle => 'Let\'s start by adding the car';
+
+  @override
+  String get addCar => 'Add a car';
+
+  @override
+  String get activeCar => 'Active car';
+
+  @override
+  String get addAnotherCar => 'Add another car';
 }

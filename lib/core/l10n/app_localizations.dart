@@ -259,6 +259,360 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'تسجيل الخروج'**
   String get signOut;
+
+  /// No description provided for @addCarTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة سيارة'**
+  String get addCarTitle;
+
+  /// No description provided for @addCarIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'بتصوير الاستمارة، يقرأ المساعد بيانات السيارة ويعبّئ الحقول تلقائياً.'**
+  String get addCarIntro;
+
+  /// No description provided for @istimaraFrame.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستمارة داخل الإطار'**
+  String get istimaraFrame;
+
+  /// No description provided for @istimaraTip.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة واضحة ومستقيمة تعطي قراءة أدق'**
+  String get istimaraTip;
+
+  /// No description provided for @scanIstimara.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصوير الاستمارة'**
+  String get scanIstimara;
+
+  /// No description provided for @orDivider.
+  ///
+  /// In ar, this message translates to:
+  /// **'أو'**
+  String get orDivider;
+
+  /// No description provided for @manualEntry.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدخال البيانات يدوياً'**
+  String get manualEntry;
+
+  /// No description provided for @privacyNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما نحفظ صورة الاستمارة ولا أرقام الهوية. نحذف الصورة بعد ما نقرأ البيانات.'**
+  String get privacyNote;
+
+  /// No description provided for @scanComingSoon.
+  ///
+  /// In ar, this message translates to:
+  /// **'قراءة الاستمارة بالتصوير متاحة في التحديث القادم. يمكن الآن إدخال البيانات يدوياً.'**
+  String get scanComingSoon;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيانات السيارة'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكن تعديل أي حقل قبل الحفظ.'**
+  String get reviewIntro;
+
+  /// No description provided for @makeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الماركة'**
+  String get makeLabel;
+
+  /// No description provided for @makeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: تويوتا'**
+  String get makeHint;
+
+  /// No description provided for @modelLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الموديل'**
+  String get modelLabel;
+
+  /// No description provided for @modelHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: كامري'**
+  String get modelHint;
+
+  /// No description provided for @yearLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة الصنع'**
+  String get yearLabel;
+
+  /// No description provided for @plateLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم اللوحة'**
+  String get plateLabel;
+
+  /// No description provided for @plateHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: أ ب ج 1234'**
+  String get plateHint;
+
+  /// No description provided for @odometerLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الممشى (كم)'**
+  String get odometerLabel;
+
+  /// No description provided for @odometerHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثال: 85000'**
+  String get odometerHint;
+
+  /// No description provided for @ownerLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم المالك كما في الاستمارة'**
+  String get ownerLabel;
+
+  /// No description provided for @expiryLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ انتهاء الاستمارة'**
+  String get expiryLabel;
+
+  /// No description provided for @expiryHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار التاريخ'**
+  String get expiryHint;
+
+  /// No description provided for @optionalTag.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختياري'**
+  String get optionalTag;
+
+  /// No description provided for @colorLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'لون السيارة'**
+  String get colorLabel;
+
+  /// No description provided for @shapeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'شكل السيارة'**
+  String get shapeLabel;
+
+  /// No description provided for @shapeWaiting.
+  ///
+  /// In ar, this message translates to:
+  /// **'يظهر شكل السيارة بعد كتابة الماركة والموديل واختيار اللون.'**
+  String get shapeWaiting;
+
+  /// No description provided for @shapePick.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار الشكل الأقرب للسيارة'**
+  String get shapePick;
+
+  /// No description provided for @relationshipQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما علاقتك بهذه السيارة؟'**
+  String get relationshipQuestion;
+
+  /// No description provided for @relOwner.
+  ///
+  /// In ar, this message translates to:
+  /// **'السيارة باسمي'**
+  String get relOwner;
+
+  /// No description provided for @relActualUser.
+  ///
+  /// In ar, this message translates to:
+  /// **'أستخدمها فعلياً'**
+  String get relActualUser;
+
+  /// No description provided for @relFamily.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيارة العائلة'**
+  String get relFamily;
+
+  /// No description provided for @relCompany.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيارة شركة'**
+  String get relCompany;
+
+  /// No description provided for @saveCar.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ السيارة'**
+  String get saveCar;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get fieldRequired;
+
+  /// No description provided for @colorRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار اللون مطلوب'**
+  String get colorRequired;
+
+  /// No description provided for @shapeRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار شكل السيارة مطلوب'**
+  String get shapeRequired;
+
+  /// No description provided for @relationshipRequired.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار العلاقة بالسيارة مطلوب'**
+  String get relationshipRequired;
+
+  /// No description provided for @lowConfidence.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُرجى التأكد من هذه القيمة'**
+  String get lowConfidence;
+
+  /// No description provided for @carSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حفظ السيارة'**
+  String get carSaved;
+
+  /// No description provided for @colorWhite.
+  ///
+  /// In ar, this message translates to:
+  /// **'أبيض'**
+  String get colorWhite;
+
+  /// No description provided for @colorSilver.
+  ///
+  /// In ar, this message translates to:
+  /// **'فضي'**
+  String get colorSilver;
+
+  /// No description provided for @colorBlack.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسود'**
+  String get colorBlack;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحمر'**
+  String get colorRed;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In ar, this message translates to:
+  /// **'أزرق'**
+  String get colorBlue;
+
+  /// No description provided for @colorGrey.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمادي'**
+  String get colorGrey;
+
+  /// No description provided for @colorBeige.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيج'**
+  String get colorBeige;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخضر'**
+  String get colorGreen;
+
+  /// No description provided for @bodySedanSmall.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيدان صغيرة'**
+  String get bodySedanSmall;
+
+  /// No description provided for @bodySedanMid.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيدان متوسطة'**
+  String get bodySedanMid;
+
+  /// No description provided for @bodySuvMid.
+  ///
+  /// In ar, this message translates to:
+  /// **'SUV متوسطة'**
+  String get bodySuvMid;
+
+  /// No description provided for @bodySuvLarge.
+  ///
+  /// In ar, this message translates to:
+  /// **'SUV كبيرة'**
+  String get bodySuvLarge;
+
+  /// No description provided for @bodyPickup.
+  ///
+  /// In ar, this message translates to:
+  /// **'بيك أب'**
+  String get bodyPickup;
+
+  /// No description provided for @bodyHatchback.
+  ///
+  /// In ar, this message translates to:
+  /// **'هاتشباك'**
+  String get bodyHatchback;
+
+  /// No description provided for @bodyVan.
+  ///
+  /// In ar, this message translates to:
+  /// **'فان'**
+  String get bodyVan;
+
+  /// No description provided for @noCarTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لنبدأ بإضافة السيارة'**
+  String get noCarTitle;
+
+  /// No description provided for @addCar.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة سيارة'**
+  String get addCar;
+
+  /// No description provided for @activeCar.
+  ///
+  /// In ar, this message translates to:
+  /// **'السيارة النشطة'**
+  String get activeCar;
+
+  /// No description provided for @addAnotherCar.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة سيارة أخرى'**
+  String get addAnotherCar;
 }
 
 class _AppLocalizationsDelegate
