@@ -3,11 +3,11 @@ import 'auth_repository.dart';
 
 extension AuthFailureMessage on AuthFailure {
   String message(AppLocalizations l10n) => switch (this) {
-        AuthFailure.wrongCode => l10n.errorWrongCode,
-        AuthFailure.tooManyRequests => l10n.errorTooManyRequests,
-        AuthFailure.noInternet => l10n.errorNoInternet,
-        AuthFailure.generic => l10n.errorGeneric,
-      };
+    AuthFailure.wrongCode => l10n.errorWrongCode,
+    AuthFailure.tooManyRequests => l10n.errorTooManyRequests,
+    AuthFailure.noInternet => l10n.errorNoInternet,
+    AuthFailure.generic => l10n.errorGeneric,
+  };
 }
 
 /// Turns Arabic-Indic digits (٠-٩, ۰-۹) into 0-9, so codes typed on an

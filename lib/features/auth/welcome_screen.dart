@@ -42,13 +42,18 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     final email = _email.text.trim().toLowerCase();
     setState(() => _sending = true);
     try {
-      await ref.read(authRepositoryProvider).sendCode(
+      await ref
+          .read(authRepositoryProvider)
+          .sendCode(
             email: email,
             fullName: name,
             language: ref.read(localeProvider).languageCode,
           );
       if (!mounted) return;
-      context.push(Routes.otp, extra: OtpArgs(email: email, fullName: name));
+      context.push(
+        Routes.otp,
+        extra: OtpArgs(email: email, fullName: name),
+      );
     } on AuthError catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
@@ -105,8 +110,9 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                   textCapitalization: TextCapitalization.words,
                   autofillHints: const [AutofillHints.name],
                   decoration: InputDecoration(hintText: l10n.nameHint),
-                  validator: (v) =>
-                      (v == null || v.trim().length < 2) ? l10n.nameRequired : null,
+                  validator: (v) => (v == null || v.trim().length < 2)
+                      ? l10n.nameRequired
+                      : null,
                 ),
                 const SizedBox(height: 16),
                 Text(l10n.emailLabel, style: labelStyle),

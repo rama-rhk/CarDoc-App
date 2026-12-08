@@ -102,7 +102,9 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
       _error = null;
     });
     try {
-      await ref.read(authRepositoryProvider).sendCode(
+      await ref
+          .read(authRepositoryProvider)
+          .sendCode(
             email: widget.args.email,
             fullName: widget.args.fullName,
             language: ref.read(localeProvider).languageCode,
@@ -132,7 +134,9 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
           builder: (context, constraints) => SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(24, 24, 24, 32),
             child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight - 56),
+              constraints: BoxConstraints(
+                minHeight: constraints.maxHeight - 56,
+              ),
               child: IntrinsicHeight(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -150,13 +154,18 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                     Text(
                       l10n.otpTitle,
                       style: const TextStyle(
-                          fontSize: 24, fontWeight: FontWeight.w700),
+                        fontSize: 24,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Text.rich(
                       TextSpan(
                         style: const TextStyle(
-                            fontSize: 15, color: AppColors.slate, height: 1.7),
+                          fontSize: 15,
+                          color: AppColors.slate,
+                          height: 1.7,
+                        ),
                         children: [
                           TextSpan(text: '${l10n.otpSentTo} '),
                           TextSpan(
@@ -182,7 +191,9 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                         _error!,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
-                            fontSize: 13, color: AppColors.overdueText),
+                          fontSize: 13,
+                          color: AppColors.overdueText,
+                        ),
                       ),
                     ],
                     const SizedBox(height: 22),
@@ -197,8 +208,8 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                       ),
                       onPressed:
                           (_busy || _code.text.length != OtpScreen.codeLength)
-                              ? null
-                              : _verify,
+                          ? null
+                          : _verify,
                       child: _busy
                           ? const SizedBox.square(
                               dimension: 22,
@@ -222,11 +233,11 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                           child: Text.rich(
                             TextSpan(
                               style: const TextStyle(
-                                  fontSize: 14, color: AppColors.slate),
+                                fontSize: 14,
+                                color: AppColors.slate,
+                              ),
                               children: [
-                                TextSpan(
-                                  text: '${l10n.resendInLabel} ',
-                                ),
+                                TextSpan(text: '${l10n.resendInLabel} '),
                                 TextSpan(
                                   text: '\u2066$_timeLabel\u2069',
                                   style: const TextStyle(
@@ -244,8 +255,10 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
                     Text(
                       l10n.codeValidHour,
                       textAlign: TextAlign.center,
-                      style:
-                          const TextStyle(fontSize: 13, color: AppColors.slate),
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: AppColors.slate,
+                      ),
                     ),
                   ],
                 ),
@@ -310,7 +323,10 @@ class _SpamNotice extends StatelessWidget {
             child: Text(
               text,
               style: const TextStyle(
-                  fontSize: 13, color: AppColors.soonText, height: 1.7),
+                fontSize: 13,
+                color: AppColors.soonText,
+                height: 1.7,
+              ),
             ),
           ),
         ],
@@ -346,7 +362,8 @@ class _CodeInput extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: List.generate(OtpScreen.codeLength, (i) {
               final filled = i < text.length;
-              final active = focusNode.hasFocus &&
+              final active =
+                  focusNode.hasFocus &&
                   (i == text.length ||
                       (i == OtpScreen.codeLength - 1 &&
                           text.length == OtpScreen.codeLength));
@@ -414,7 +431,9 @@ class _CodeInput extends StatelessWidget {
 class _LatinDigitsFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue, TextEditingValue newValue) {
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     final text = toLatinDigits(newValue.text);
     return newValue.copyWith(
       text: text,

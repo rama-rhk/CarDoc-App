@@ -10,9 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 Widget _app() {
   const locale = Locale('ar');
   return ProviderScope(
-    overrides: [
-      fullNameProvider.overrideWith((ref) async => 'عبير الشاوي'),
-    ],
+    overrides: [fullNameProvider.overrideWith((ref) async => 'عبير الشاوي')],
     child: MaterialApp(
       theme: AppTheme.light(locale),
       locale: locale,
@@ -28,17 +26,20 @@ Widget _app() {
   );
 }
 
-Finder _field(String label) => find.descendant(
+Finder _field(String label) => find
+    .descendant(
       of: find.byType(TextFormField),
       matching: find.byType(EditableText),
-    ).at(
+    )
+    .at(
       // make, model, plate, odometer, owner (dropdown is not a TextFormField)
       const ['make', 'model', 'plate', 'odometer', 'owner'].indexOf(label),
     );
 
 void main() {
-  testWidgets('shape cards appear only after make, model and colour',
-      (tester) async {
+  testWidgets('shape cards appear only after make, model and colour', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 4000);
     tester.view.devicePixelRatio = 2.5;
     addTearDown(tester.view.reset);
@@ -46,8 +47,10 @@ void main() {
     await tester.pumpWidget(_app());
     await tester.pumpAndSettle();
 
-    expect(find.text('يظهر شكل السيارة بعد كتابة الماركة والموديل واختيار اللون.'),
-        findsOneWidget);
+    expect(
+      find.text('يظهر شكل السيارة بعد كتابة الماركة والموديل واختيار اللون.'),
+      findsOneWidget,
+    );
     expect(find.bySemanticsLabel('سيدان متوسطة'), findsNothing);
 
     await tester.enterText(_field('make'), 'تويوتا');
@@ -58,16 +61,22 @@ void main() {
     expect(find.text('اختيار الشكل الأقرب للسيارة'), findsOneWidget);
     // Seven image-only cards, names only for screen readers.
     for (final name in [
-      'سيدان صغيرة', 'سيدان متوسطة', 'SUV متوسطة', 'SUV كبيرة',
-      'بيك أب', 'هاتشباك', 'فان',
+      'سيدان صغيرة',
+      'سيدان متوسطة',
+      'SUV متوسطة',
+      'SUV كبيرة',
+      'بيك أب',
+      'هاتشباك',
+      'فان',
     ]) {
       expect(find.bySemanticsLabel(name), findsOneWidget);
       expect(find.text(name), findsNothing);
     }
   });
 
-  testWidgets('relationship question hides when owner name matches',
-      (tester) async {
+  testWidgets('relationship question hides when owner name matches', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1080, 4000);
     tester.view.devicePixelRatio = 2.5;
     addTearDown(tester.view.reset);

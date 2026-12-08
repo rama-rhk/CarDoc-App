@@ -83,20 +83,20 @@ class Car {
   final BodyType? bodyType;
 
   factory Car.fromJson(Map<String, dynamic> j) => Car(
-        id: j['id'] as String,
-        make: j['make'] as String,
-        model: j['model'] as String,
-        year: j['year'] as int?,
-        plateNumber: j['plate_number'] as String?,
-        odometerKm: j['odometer_km'] as int?,
-        ownerName: j['owner_name'] as String?,
-        relationship: CarRelationship.fromDb(j['relationship'] as String?),
-        registrationExpiry: j['registration_expiry'] == null
-            ? null
-            : DateTime.parse(j['registration_expiry'] as String),
-        color: CarColor.fromDb(j['color'] as String?),
-        bodyType: BodyType.fromDb(j['body_type'] as String?),
-      );
+    id: j['id'] as String,
+    make: j['make'] as String,
+    model: j['model'] as String,
+    year: j['year'] as int?,
+    plateNumber: j['plate_number'] as String?,
+    odometerKm: j['odometer_km'] as int?,
+    ownerName: j['owner_name'] as String?,
+    relationship: CarRelationship.fromDb(j['relationship'] as String?),
+    registrationExpiry: j['registration_expiry'] == null
+        ? null
+        : DateTime.parse(j['registration_expiry'] as String),
+    color: CarColor.fromDb(j['color'] as String?),
+    bodyType: BodyType.fromDb(j['body_type'] as String?),
+  );
 
   String? get imageAsset => (bodyType != null && color != null)
       ? carImageAsset(bodyType!, color!)
@@ -130,20 +130,20 @@ class NewCar {
   final BodyType bodyType;
 
   Map<String, dynamic> toInsert(String userId) => {
-        'user_id': userId,
-        'make': make,
-        'model': model,
-        'year': year,
-        'plate_number': plateNumber,
-        'odometer_km': odometerKm,
-        'owner_name': ownerName,
-        'relationship': relationship.db,
-        'registration_expiry': registrationExpiry == null
-            ? null
-            : '${registrationExpiry!.year.toString().padLeft(4, '0')}-'
-                '${registrationExpiry!.month.toString().padLeft(2, '0')}-'
-                '${registrationExpiry!.day.toString().padLeft(2, '0')}',
-        'color': color.db,
-        'body_type': bodyType.db,
-      };
+    'user_id': userId,
+    'make': make,
+    'model': model,
+    'year': year,
+    'plate_number': plateNumber,
+    'odometer_km': odometerKm,
+    'owner_name': ownerName,
+    'relationship': relationship.db,
+    'registration_expiry': registrationExpiry == null
+        ? null
+        : '${registrationExpiry!.year.toString().padLeft(4, '0')}-'
+              '${registrationExpiry!.month.toString().padLeft(2, '0')}-'
+              '${registrationExpiry!.day.toString().padLeft(2, '0')}',
+    'color': color.db,
+    'body_type': bodyType.db,
+  };
 }

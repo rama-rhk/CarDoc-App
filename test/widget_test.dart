@@ -36,8 +36,9 @@ void main() {
     expect(dir, TextDirection.rtl);
   });
 
-  testWidgets('Welcome screen validates empty name and bad email',
-      (tester) async {
+  testWidgets('Welcome screen validates empty name and bad email', (
+    tester,
+  ) async {
     await tester.pumpWidget(_wrap(const WelcomeScreen()));
     await tester.pumpAndSettle();
 
@@ -52,7 +53,8 @@ void main() {
 
   testWidgets('Welcome screen switches to English in LTR', (tester) async {
     await tester.pumpWidget(
-        _wrap(const WelcomeScreen(), locale: const Locale('en')));
+      _wrap(const WelcomeScreen(), locale: const Locale('en')),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Send verification code'), findsOneWidget);

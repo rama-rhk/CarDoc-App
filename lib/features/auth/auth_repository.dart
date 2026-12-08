@@ -26,35 +26,79 @@ class AuthRepository {
     String? fullName,
     required String language,
   }) {
-    return _guard(() => _client.auth.signInWithOtp(
-          email: email,
-          shouldCreateUser: true,
-          data: {
-            if (fullName != null) 'full_name': fullName,
-            'language': language,
-          },
-        ));
+    return _guard(
+      () => _client.auth.signInWithOtp(
+        email: email,
+        shouldCreateUser: true,
+        data: {
+          if (fullName != null) 'full_name': fullName,
+          'language': language,
+        },
+      ),
+    );
   }
 
   Future<void> verifyCode({required String email, required String code}) {
-    return _guard(() => _client.auth.verifyOTP(
-          email: email,
-          token: code,
-          type: OtpType.email,
-        ));
+    return _guard(
+      () => _client.auth.verifyOTP(
+        email: email,
+        token: code,
+        type: OtpType.email,
+      ),
+    );
   }
 
   Future<void> signOut() => _guard(() => _client.auth.signOut());
+
+  String? get email => _client.auth.currentUser?.email;
+
+  /// FR-04: rename from Settings.
+  Future<void> updateFullName(String name) => _guard(() async {
+    await _client
+        .from('profiles')
+        .update({'full_name': name})
+        .eq('id', _client.auth.currentUser!.id);
+  });
+
+  /// The saved interface language ('ar' or 'en'), or null when signed out.
+  Future<String?> fetchLanguage() async {
+    final user = _client.auth.currentUser;
+    if (user == null) return null;
+    final row = await _guard(
+      () => _client
+          .from('profiles')
+          .select('language')
+          .eq('id', user.id)
+          .maybeSingle(),
+    );
+    return row?['language'] as String?;
+  }
+
+  Future<void> updateLanguage(String code) => _guard(() async {
+    await _client
+        .from('profiles')
+        .update({'language': code})
+        .eq('id', _client.auth.currentUser!.id);
+  });
+
+  /// FR-05: deletes the account and everything linked to it, then signs out
+  /// on this device (the session no longer exists on the server).
+  Future<void> deleteAccount() => _guard(() async {
+    await _client.rpc('delete_my_account');
+    await _client.auth.signOut(scope: SignOutScope.local);
+  });
 
   /// Reads the signed-in user's name from `profiles` (protected by RLS).
   Future<String?> fetchFullName() async {
     final user = _client.auth.currentUser;
     if (user == null) return null;
-    final row = await _guard(() => _client
-        .from('profiles')
-        .select('full_name')
-        .eq('id', user.id)
-        .maybeSingle());
+    final row = await _guard(
+      () => _client
+          .from('profiles')
+          .select('full_name')
+          .eq('id', user.id)
+          .maybeSingle(),
+    );
     return row?['full_name'] as String?;
   }
 

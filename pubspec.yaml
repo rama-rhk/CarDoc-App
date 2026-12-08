@@ -41,6 +41,11 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_svg: ^2.2.3
+  image_picker: ^1.2.1
+  flutter_image_compress: ^2.5.1
+  url_launcher: ^6.3.2
+  flutter_local_notifications: ^20.1.0
+  timezone: ^0.10.1
 
 dev_dependencies:
   flutter_test:

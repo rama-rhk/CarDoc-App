@@ -129,7 +129,9 @@ class _LoadingDotsState extends State<_LoadingDots>
               margin: const EdgeInsets.symmetric(horizontal: 4),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.white.withValues(alpha: levels[(i + shift) % 3]),
+                color: AppColors.white.withValues(
+                  alpha: levels[(i + shift) % 3],
+                ),
               ),
             );
           }),

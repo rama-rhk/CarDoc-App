@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,7 +19,7 @@ import 'cars_repository.dart';
 import 'name_match.dart';
 
 /// Pre-filled values for the review screen. Empty for manual entry; filled by
-/// the Istimara reader (next step), with low-confidence fields highlighted.
+/// the Istimara reader, with low-confidence fields highlighted.
 class CarDraft {
   const CarDraft({
     this.make,
@@ -25,6 +27,7 @@ class CarDraft {
     this.year,
     this.plateNumber,
     this.ownerName,
+    this.ownerNameLatin,
     this.registrationExpiry,
     this.color,
     this.bodyType,
@@ -36,18 +39,27 @@ class CarDraft {
   final int? year;
   final String? plateNumber;
   final String? ownerName;
+
+  /// The owner's name in English letters, from the reader. Lets an English
+  /// account name match an Arabic Istimara name (SPEC §8). Never saved.
+  final String? ownerNameLatin;
   final DateTime? registrationExpiry;
   final CarColor? color;
   final BodyType? bodyType;
 
-  /// Field keys read with low confidence: make, model, year, plate, owner, expiry.
+  /// Field keys read with low confidence. Highlighted in the form: make,
+  /// model, year, plate, owner, expiry.
   final Set<String> lowConfidence;
 }
 
 /// Screen 4: review / manual entry (FR-06, FR-08, FR-09, FR-10).
+/// With [car], the same form edits a saved car (Settings, approved 8 Dec).
 class CarReviewScreen extends ConsumerStatefulWidget {
-  const CarReviewScreen({super.key, this.draft = const CarDraft()});
+  const CarReviewScreen({super.key, this.draft = const CarDraft(), this.car});
   final CarDraft draft;
+
+  /// The car being edited, or null when adding a new one.
+  final Car? car;
 
   static const minYear = 1980;
   static const maxYear = 2030;
@@ -58,17 +70,30 @@ class CarReviewScreen extends ConsumerStatefulWidget {
 
 class _CarReviewScreenState extends ConsumerState<CarReviewScreen> {
   final _formKey = GlobalKey<FormState>();
-  late final _make = TextEditingController(text: widget.draft.make);
-  late final _model = TextEditingController(text: widget.draft.model);
-  late final _plate = TextEditingController(text: widget.draft.plateNumber);
-  late final _odometer = TextEditingController();
-  late final _owner = TextEditingController(text: widget.draft.ownerName);
+  late final _make = TextEditingController(
+    text: widget.car?.make ?? widget.draft.make,
+  );
+  late final _model = TextEditingController(
+    text: widget.car?.model ?? widget.draft.model,
+  );
+  late final _plate = TextEditingController(
+    text: widget.car?.plateNumber ?? widget.draft.plateNumber,
+  );
+  late final _odometer = TextEditingController(
+    text: widget.car?.odometerKm?.toString(),
+  );
+  late final _owner = TextEditingController(
+    text: widget.car?.ownerName ?? widget.draft.ownerName,
+  );
 
-  late int? _year = widget.draft.year;
-  late DateTime? _expiry = widget.draft.registrationExpiry;
-  late CarColor? _color = widget.draft.color;
-  late BodyType? _body = widget.draft.bodyType;
-  CarRelationship? _relationship;
+  late int? _year = widget.car?.year ?? widget.draft.year;
+  late DateTime? _expiry =
+      widget.car?.registrationExpiry ?? widget.draft.registrationExpiry;
+  late CarColor? _color = widget.car?.color ?? widget.draft.color;
+  late BodyType? _body = widget.car?.bodyType ?? widget.draft.bodyType;
+  late CarRelationship? _relationship = widget.car?.relationship;
+
+  bool get _editing => widget.car != null;
   bool _submitted = false;
   bool _saving = false;
 
@@ -95,18 +120,31 @@ class _CarReviewScreenState extends ConsumerState<CarReviewScreen> {
 
   /// FR-09: ask the relationship unless the owner name matches the user's name.
   bool _needsRelationship(String? userName) {
+    // Editing: the saved answer is shown and can be changed.
+    if (_editing) return true;
     final owner = _owner.text.trim();
     if (owner.isEmpty || userName == null) return true;
-    return compareNames(userName, owner) != NameMatch.match;
+    if (compareNames(userName, owner) == NameMatch.match) return false;
+    // The Latin spelling only applies while the read owner name is unchanged.
+    final latin = widget.draft.ownerNameLatin;
+    return latin == null ||
+        owner != widget.draft.ownerName?.trim() ||
+        compareNames(userName, latin) != NameMatch.match;
   }
 
   Future<void> _pickExpiry() async {
     final now = DateTime.now();
+    final first = DateTime(math.min(now.year - 5, _expiry?.year ?? now.year));
+    final last = DateTime(
+      math.max(now.year + 5, _expiry?.year ?? now.year),
+      12,
+      31,
+    );
     final picked = await showDatePicker(
       context: context,
       initialDate: _expiry ?? now,
-      firstDate: DateTime(now.year - 5),
-      lastDate: DateTime(now.year + 5, 12, 31),
+      firstDate: first,
+      lastDate: last,
     );
     if (picked != null) setState(() => _expiry = picked);
   }
@@ -138,17 +176,43 @@ class _CarReviewScreenState extends ConsumerState<CarReviewScreen> {
     );
 
     setState(() => _saving = true);
+    if (_editing) {
+      await _update(car);
+      return;
+    }
     try {
-      await ref.read(carsRepositoryProvider).addCar(car);
+      final saved = await ref.read(carsRepositoryProvider).addCar(car);
       if (!mounted) return;
       ref.invalidate(activeCarProvider);
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(l10n.carSaved)));
-      context.go(Routes.home);
+      // Screen 4b: optional dates for the reminders (FR-17).
+      context.go(Routes.carDates, extra: saved);
     } on CarsError catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(e.failure.message(l10n))));
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _update(NewCar car) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await ref.read(carsRepositoryProvider).updateCar(widget.car!.id, car);
+      ref
+        ..invalidate(activeCarProvider)
+        ..invalidate(carsListProvider);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.carUpdated)));
+      if (mounted) Navigator.of(context).maybePop();
+    } on CarsError catch (e) {
+      messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(e.failure.message(l10n))));
     } finally {
@@ -195,18 +259,22 @@ class _CarReviewScreenState extends ConsumerState<CarReviewScreen> {
                   const AppBackButton(),
                   const SizedBox(width: 12),
                   Text(
-                    l10n.reviewTitle,
+                    _editing ? l10n.editCarTitle : l10n.reviewTitle,
                     style: const TextStyle(
-                        fontSize: 22, fontWeight: FontWeight.w700),
+                      fontSize: 22,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ],
               ),
               const SizedBox(height: 12),
-              Text(
-                l10n.reviewIntro,
-                style: const TextStyle(fontSize: 15, color: AppColors.slate),
-              ),
-              const SizedBox(height: 20),
+              if (!_editing) ...[
+                Text(
+                  l10n.reviewIntro,
+                  style: const TextStyle(fontSize: 15, color: AppColors.slate),
+                ),
+                const SizedBox(height: 20),
+              ],
               _Label(l10n.makeLabel),
               TextFormField(
                 controller: _make,
@@ -229,9 +297,11 @@ class _CarReviewScreenState extends ConsumerState<CarReviewScreen> {
                 decoration: _decoration('year', null),
                 menuMaxHeight: 320,
                 items: [
-                  for (var y = CarReviewScreen.maxYear;
-                      y >= CarReviewScreen.minYear;
-                      y--)
+                  for (
+                    var y = CarReviewScreen.maxYear;
+                    y >= CarReviewScreen.minYear;
+                    y--
+                  )
                     DropdownMenuItem(value: y, child: Text('$y')),
                 ],
                 onChanged: (v) => setState(() => _year = v),
@@ -271,8 +341,11 @@ class _CarReviewScreenState extends ConsumerState<CarReviewScreen> {
                 onTap: _pickExpiry,
                 child: InputDecorator(
                   decoration: _decoration('expiry', null).copyWith(
-                    suffixIcon: const Icon(Icons.calendar_today_outlined,
-                        size: 20, color: AppColors.slate),
+                    suffixIcon: const Icon(
+                      Icons.calendar_today_outlined,
+                      size: 20,
+                      color: AppColors.slate,
+                    ),
                   ),
                   child: Text(
                     _expiry == null
@@ -327,16 +400,19 @@ class _CarReviewScreenState extends ConsumerState<CarReviewScreen> {
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(54),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14)),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
                 onPressed: _saving ? null : () => _save(userName),
                 child: _saving
                     ? const SizedBox.square(
                         dimension: 22,
                         child: CircularProgressIndicator(
-                            strokeWidth: 2.5, color: AppColors.white),
+                          strokeWidth: 2.5,
+                          color: AppColors.white,
+                        ),
                       )
-                    : Text(l10n.saveCar),
+                    : Text(_editing ? l10n.saveChanges : l10n.saveCar),
               ),
             ],
           ),
@@ -367,7 +443,9 @@ class _Label extends StatelessWidget {
               TextSpan(
                 text: '  ($optional)',
                 style: const TextStyle(
-                    fontWeight: FontWeight.w400, color: AppColors.slate),
+                  fontWeight: FontWeight.w400,
+                  color: AppColors.slate,
+                ),
               ),
           ],
         ),
@@ -382,10 +460,12 @@ class _ErrorText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: 6),
-        child: Text(text,
-            style: const TextStyle(fontSize: 12, color: AppColors.overdueText)),
-      );
+    padding: const EdgeInsets.only(top: 6),
+    child: Text(
+      text,
+      style: const TextStyle(fontSize: 12, color: AppColors.overdueText),
+    ),
+  );
 }
 
 class _ColorPicker extends StatelessWidget {
@@ -506,8 +586,11 @@ class _ShapePicker extends StatelessWidget {
                         child: CircleAvatar(
                           radius: 11,
                           backgroundColor: AppColors.primary,
-                          child: Icon(Icons.check,
-                              size: 14, color: AppColors.white),
+                          child: Icon(
+                            Icons.check,
+                            size: 14,
+                            color: AppColors.white,
+                          ),
                         ),
                       ),
                   ],
@@ -577,7 +660,9 @@ class _RelationshipPicker extends StatelessWidget {
 class _LatinDigitsFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue, TextEditingValue newValue) {
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     final text = toLatinDigits(newValue.text);
     return newValue.copyWith(
       text: text,
